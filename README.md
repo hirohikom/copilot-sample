@@ -144,7 +144,7 @@ copilot svc init --name frontend --svc-type "Load Balanced Web Service" --docker
 ```
 ### 2. マニフェストファイルの修正
 
-デプロイ前に、生成された copilot/(サービス名)/manifest.yml をエディタで開き、以下の2点を修正してください。これを行わないと Apple Silicon Macからのデプロイ失敗 や バックエンドへの接続エラー が発生します。
+デプロイ前に、生成された copilot/(サービス名)/manifest.yml をエディタで開き、以下の2点を修正してください。これを行わないと、Apple Silicon Macからのデプロイ失敗や、バックエンドへの接続エラーが発生します。
 すでに同じ内容の記述がある場合は、重複しての追記は不要です。
 
 #### 1. backend/manifest.yml の修正
