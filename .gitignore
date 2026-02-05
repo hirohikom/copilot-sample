@@ -1,2 +1,3 @@
 copilot/
 docker-compose.yml
+venv/

@@ -53,6 +53,7 @@ tree -I "venv|__pycache__"
 │   ├── app.py
 │   └── requirements.txt
 └── docker-compose.yml (作成前ならまだありません)
+└── README.md
 ```
 
 アプリの内容は、main.pyとapp.pyに詳細なコメントをつけていますので、そちらをご覧ください。
@@ -144,7 +145,7 @@ copilot svc init --name frontend --svc-type "Load Balanced Web Service" --docker
 ### 2. マニフェストファイルの修正
 
 デプロイ前に、生成された copilot/(サービス名)/manifest.yml をエディタで開き、以下の2点を修正してください。これを行わないと Apple Silicon Macからのデプロイ失敗 や バックエンドへの接続エラー が発生します。
-すでに記述がある場合は、重複しての追記は不要です。
+すでに同じ内容の記述がある場合は、重複しての追記は不要です。
 
 #### 1. backend/manifest.yml の修正
 
@@ -166,10 +167,10 @@ variables:
 
 ### 3. AWS環境へのデプロイ
 
-土台となる環境（Environment）をデプロイしてから、各サービスを流し込みます。（それぞれ5〜10分くらいかかります）
+土台となる環境（Environment）をデプロイしてから、各サービスを流し込みます。（それぞれ3〜10分くらいかかります）
 
 ```bash
-# 最初にインフラの土台をデプロイ（数分かかります）
+# 最初にインフラの土台をデプロイ
 copilot env init --name test
 copilot env deploy --name test
 
@@ -187,4 +188,4 @@ copilot svc deploy --name frontend --env test
 ## 🔍 便利なコマンド集
 * **URL確認**: `copilot svc show -n frontend`
 * **ログ監視**: `copilot svc logs -n frontend --follow`
-* **全削除**: `copilot app delete` (課金停止のため、作業終了後は必ず実行してください)
+* **全削除**: `copilot app delete` (課金停止のため、10分くらいかかりますが、作業終了後は必ず実行してください)
