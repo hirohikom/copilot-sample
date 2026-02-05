@@ -1,0 +1,3 @@
+fastapi
+pydantic # fastapiに含まれているが、混乱を避けるため明示的に指定しておく
+uvicorn # FastAPIアプリを起動するためのASGIサーバー
